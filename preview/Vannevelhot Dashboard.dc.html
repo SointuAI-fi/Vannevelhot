@@ -156,13 +156,28 @@
     padding: clamp(28px, 5vw, 42px);
     display: flex;
     flex-direction: column;
+    align-items: center;
     justify-content: center;
+    text-align: center;
   }
   .login-logo {
     width: 154px;
     height: auto;
     display: block;
     margin-bottom: 28px;
+  }
+  .login-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: stretch;
+  }
+  .login-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    text-align: center;
   }
   .login-input {
     width: 100%;
@@ -173,6 +188,7 @@
     font-size: 14px;
     outline: none;
     padding: 12px 13px;
+    text-align: center;
     transition: border-color .15s ease, box-shadow .15s ease;
   }
   .login-input:focus {
@@ -191,6 +207,15 @@
     padding: 13px 16px;
     box-shadow: 0 12px 24px rgba(30, 85, 184, .20);
     transition: background .15s ease, transform .15s ease, box-shadow .15s ease;
+  }
+  .login-options {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 2px;
+    text-align: center;
   }
   .login-button:hover {
     background: #14418F;
@@ -232,7 +257,6 @@
     .login-shell {
       min-height: auto;
     }
-    .login-visual,
     .login-panel {
       padding-top: 26px;
       padding-bottom: 26px;
@@ -297,16 +321,16 @@
         <img class="login-logo" src="assets/vannevelhot-logo.png" alt="Vannevelhot">
         <h1 style="margin: 0 0 8px 0; font-size: 28px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: #11272C;">Kirjaudu sisään</h1>
         <p style="margin: 0 0 26px 0; color: #5C7278; font-size: 14px; line-height: 1.55;">Jatka Vannevelhot-dashboardiin omilla käyttäjätunnuksillasi.</p>
-        <div style="display: flex; flex-direction: column; gap: 14px;">
-          <label style="display: flex; flex-direction: column; gap: 7px;">
+        <div class="login-form">
+          <label class="login-field">
             <span style="font-size: 12.5px; font-weight: 700; color: #2E464C;">Sähköposti</span>
             <input class="login-input" type="email" placeholder="etunimi.sukunimi@vannevelhot.fi" autocomplete="username">
           </label>
-          <label style="display: flex; flex-direction: column; gap: 7px;">
+          <label class="login-field">
             <span style="font-size: 12.5px; font-weight: 700; color: #2E464C;">Salasana</span>
             <input class="login-input" type="password" placeholder="••••••••" autocomplete="current-password">
           </label>
-          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 2px;">
+          <div class="login-options">
             <label style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #5C7278;">
               <input type="checkbox" defaultChecked style="accent-color: #1E55B8;"> Muista minut
             </label>
