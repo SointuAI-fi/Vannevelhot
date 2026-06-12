@@ -142,61 +142,27 @@
     padding: clamp(16px, 3vw, 32px);
   }
   .login-shell {
-    width: min(1040px, 100%);
-    min-height: min(620px, calc(100vh - 64px));
+    width: min(440px, 100%);
+    min-height: auto;
     background: rgba(255, 255, 255, .92);
     border: 1px solid #DCE4E6;
-    border-radius: 18px;
-    box-shadow: 0 24px 70px rgba(17, 39, 44, .14);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(360px, 430px);
+    border-radius: 16px;
+    box-shadow: 0 22px 60px rgba(17, 39, 44, .13);
+    display: block;
     overflow: hidden;
     animation: cardIn .55s cubic-bezier(.2, .8, .2, 1) both;
   }
-  .login-visual {
-    padding: clamp(24px, 3vw, 40px);
-    background: #F4F8FD;
-    border-right: 1px solid #E4E9EB;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-  }
   .login-panel {
-    padding: clamp(28px, 4vw, 46px);
+    padding: clamp(28px, 5vw, 42px);
     display: flex;
     flex-direction: column;
     justify-content: center;
   }
   .login-logo {
-    width: 162px;
+    width: 154px;
     height: auto;
     display: block;
-  }
-  .login-assurance-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: auto;
-  }
-  .login-assurance {
-    background: #FFFFFF;
-    border: 1px solid #E4E9EB;
-    border-radius: 12px;
-    padding: 13px 14px;
-    display: flex;
-    align-items: center;
-    gap: 11px;
-  }
-  .login-assurance-icon {
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
-    background: #E7EFFB;
-    color: #1E55B8;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
+    margin-bottom: 28px;
   }
   .login-input {
     width: 100%;
@@ -236,13 +202,7 @@
       padding: 18px;
     }
     .login-shell {
-      grid-template-columns: 1fr;
       min-height: auto;
-    }
-    .login-visual {
-      border-right: none;
-      border-bottom: 1px solid #E4E9EB;
-      padding: 24px;
     }
     .login-panel {
       padding: 28px 24px 30px 24px;
@@ -256,16 +216,9 @@
     .login-shell {
       border-radius: 14px;
     }
-    .login-visual {
-      gap: 12px;
-      padding: 20px;
-    }
-    .login-access-card,
-    .login-assurance-list {
-      display: none;
-    }
     .login-logo {
       width: 132px;
+      margin-bottom: 24px;
     }
     .login-panel {
       padding: 22px 20px 24px 20px;
@@ -340,49 +293,10 @@
 <sc-if value="{{ showLogin }}" hint-placeholder-val="{{ true }}">
   <div class="login-screen" style="{{ loginScreenStyle }}">
     <div class="login-shell">
-      <section class="login-visual">
-        <img class="login-logo" src="assets/vannevelhot-logo.png" alt="Vannevelhot">
-        <div style="margin-top: 12px;">
-          <div style="font-size: clamp(27px, 4vw, 36px); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; color: #11272C; max-width: 430px;">Vannevelhot Automaatio Dashboard</div>
-          <div style="font-size: 14px; line-height: 1.55; color: #5C7278; max-width: 430px; margin-top: 14px;">Kirjaudu hallitsemaan asiakasviestintää, automaatioagentteja ja tiimin toimenpiteitä keskitetystä työtilasta.</div>
-        </div>
-        <div class="login-access-card" style="background: #FFFFFF; border: 1px solid #E4E9EB; border-radius: 14px; padding: 18px; margin-top: 18px;">
-          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-            <div>
-              <div style="font-size: 12px; color: #5C7278; font-weight: 600;">Työtila</div>
-              <div style="font-size: 23px; font-weight: 800; letter-spacing: -0.02em; margin-top: 4px;">Vain Vannevelhot-tiimin käyttöön</div>
-            </div>
-            <div style="width: 46px; height: 46px; border-radius: 12px; background: #E7F5EE; display: flex; align-items: center; justify-content: center;">
-              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#1FA855" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>
-            </div>
-          </div>
-        </div>
-        <div class="login-assurance-list">
-          <div class="login-assurance">
-            <div class="login-assurance-icon">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h10"></path></svg>
-            </div>
-            <div>
-              <div style="font-size: 13px; font-weight: 800; color: #11272C;">Yksi hallintanäkymä</div>
-              <div style="font-size: 12.5px; color: #5C7278; margin-top: 2px;">Seuraa kanavia, agentteja ja toimenpiteitä samasta paikasta.</div>
-            </div>
-          </div>
-          <div class="login-assurance">
-            <div class="login-assurance-icon" style="background: #E7F5EE; color: #1FA855;">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
-            </div>
-            <div>
-              <div style="font-size: 13px; font-weight: 800; color: #11272C;">Valmis tiimin arkeen</div>
-              <div style="font-size: 12.5px; color: #5C7278; margin-top: 2px;">Suunniteltu päivittäiseen asiakaspalvelun ohjaukseen.</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section class="login-panel">
-        <div style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #1E55B8; text-transform: uppercase;">Turvallinen kirjautuminen</div>
-        <h1 style="margin: 10px 0 8px 0; font-size: 28px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: #11272C;">Kirjaudu sisään</h1>
-        <p style="margin: 0 0 26px 0; color: #5C7278; font-size: 14px; line-height: 1.55;">Syötä Vannevelhot-tilisi tiedot jatkaaksesi automaatioiden hallintaan.</p>
+        <img class="login-logo" src="assets/vannevelhot-logo.png" alt="Vannevelhot">
+        <h1 style="margin: 0 0 8px 0; font-size: 28px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: #11272C;">Kirjaudu sisään</h1>
+        <p style="margin: 0 0 26px 0; color: #5C7278; font-size: 14px; line-height: 1.55;">Jatka Vannevelhot-dashboardiin omilla käyttäjätunnuksillasi.</p>
         <div style="display: flex; flex-direction: column; gap: 14px;">
           <label style="display: flex; flex-direction: column; gap: 7px;">
             <span style="font-size: 12.5px; font-weight: 700; color: #2E464C;">Sähköposti</span>
@@ -400,7 +314,6 @@
           </div>
           <button class="login-button" onClick="{{ onLogin }}">Jatka dashboardiin</button>
         </div>
-        <div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid #EDF2F3; color: #8A9AA0; font-size: 12px; line-height: 1.5;">Kirjautuminen on tarkoitettu valtuutetuille käyttäjille. Ongelmatilanteissa ota yhteys järjestelmän ylläpitoon.</div>
       </section>
     </div>
   </div>
